@@ -1,0 +1,62 @@
+@utility ui-store-footer {
+  & { background: var(--surface); border-top: 1px solid var(--border); margin-top: 64px; }
+  & h3 { font-family: var(--head); font-weight: 500; font-size: 15px; margin: 0 0 18px; }
+  & ul { list-style: none; padding: 0; margin: 0; }
+  & li a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 15px; transition: color var(--dur-fast); }
+  & li a:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 5px; }
+}
+@utility ui-footer-inner {
+  & { max-width: 1480px; padding: 48px clamp(20px, 4vw, 64px) 24px; margin: auto; }
+  @media (max-width: 600px) { & { padding-top: 28px; } }
+}
+@utility ui-footer-invitation {
+  & { background: var(--primary); color: white; padding: clamp(24px, 4vw, 52px); border-radius: 24px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  & h2 { margin: 0; font-size: clamp(28px, 3.5vw, 48px); line-height: 1.15; letter-spacing: -.035em; }
+  @media (max-width: 600px) { & { flex-direction: column; align-items: flex-start; border-radius: 18px; } }
+}
+@utility ui-footer-eyebrow {
+  & { font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--primary-soft); margin-bottom: 16px; }
+}
+@utility ui-footer-cta {
+  & { display: inline-flex; align-items: center; justify-content: space-between; gap: 28px; flex-shrink: 0; background: var(--primary-soft); color: var(--ink); border-radius: 999px; padding: 16px 24px; min-height: 52px; font-weight: 700; font-size: 15px; transition: background var(--dur), transform var(--dur); }
+  &:hover { background: white; transform: translateY(-2px); }
+  &:focus-visible { outline-color: var(--primary-soft); }
+  & span { font-size: 23px; line-height: 1; }
+  @media (max-width: 600px) { & { width: 100%; gap: 12px; } }
+}
+@utility ui-footer-columns {
+  & { display: grid; grid-template-columns: 1.3fr .85fr 1fr 1.1fr; gap: 36px; padding: 48px 0; }
+  @media (max-width: 1000px) { & { grid-template-columns: 1fr 1fr; gap: 36px 32px; } }
+  @media (max-width: 600px) { & { gap: 28px 20px; padding: 32px 0; } & > :first-child, & > :last-child { grid-column: 1 / -1; } }
+  & > * { min-width: 0; }
+}
+@utility ui-footer-story {
+  & > p { max-width: 290px; margin: 20px 0 16px; color: var(--muted); line-height: 1.75; font-size: 15px; }
+}
+@utility ui-footer-logo {
+  & { display: inline-flex; align-items: center; gap: 12px; font: 600 24px var(--head); color: var(--primary); letter-spacing: -.04em; }
+  & span { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--primary); border-radius: 50%; font-size: 25px; background: var(--surface-muted); }
+}
+@utility ui-footer-tagline {
+  & { display: block; color: var(--secondary); font-size: 13px; font-weight: 700; }
+}
+@utility ui-footer-contact {
+  & > p { color: var(--muted); line-height: 1.7; font-size: 14px; margin-bottom: 16px; max-width: 320px; }
+}
+@utility ui-footer-chat {
+  & { display: inline-flex; align-items: center; gap: 20px; min-height: 44px; color: var(--primary); font-size: 15px; font-weight: 700; }
+  &:hover { text-decoration: underline; text-underline-offset: 5px; }
+}
+@utility ui-footer-alternate {
+  & { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--secondary); }
+  &:hover { text-decoration: underline; text-underline-offset: 5px; }
+}
+@utility ui-footer-bottom {
+  & { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); }
+  & small { font-size: 13px; white-space: nowrap; }
+  & p { margin: 0; font-size: 12px; line-height: 1.7; }
+  & a { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: var(--primary); white-space: nowrap; font-size: 13px; font-weight: 700; }
+  & a span { color: var(--secondary); font-size: 20px; transition: transform var(--dur); }
+  & a:hover span { transform: translateY(-3px); }
+  @media (max-width: 700px) { & { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; } & p { grid-column: 1 / -1; grid-row: 2; } }
+}

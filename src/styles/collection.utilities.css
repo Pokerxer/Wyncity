@@ -1,0 +1,16 @@
+@utility ui-collection {
+& { scroll-margin-top: 120px; }
+@media (max-width: 900px) { & { scroll-margin-top: 96px; } }
+@media (max-width: 700px) { & { scroll-margin-top: 96px; } }
+}
+
+@utility ui-section-heading {
+& { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
+& h2 { font-size: clamp(30px, 3.5vw, 42px); letter-spacing: -1px; margin: 0; }
+& .eyebrow { margin-bottom: 12px; }
+& > p { color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+}
+
+@utility ui-demo-note {
+& { padding: 12px 16px; border: 1px dashed var(--rose); border-left: 3px solid var(--accent); font-size: 12px; color: var(--muted); line-height: 1.5; margin: 20px 0; }
+}

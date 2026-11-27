@@ -1,0 +1,72 @@
+@utility ui-skip-link {
+& { position: absolute; top: -80px; padding: 12px; background: var(--cream); z-index: 30; }
+&:focus { top: 0; }
+}
+
+@utility ui-topbar {
+& { background: var(--wine); color: var(--cream); text-align: center; padding: 11px 20px; font-size: 11px; letter-spacing: 0.1em; }
+@media (max-width: 440px) { & { font-size: 9px; } }
+}
+
+@utility ui-hero {
+& { max-width: 1360px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; min-height: 535px; padding: 15px 4% 35px; }
+& h1 span { display: block; }
+@media (max-width: 800px) { & { padding: 0 5% 25px; grid-template-columns: 1fr; } }
+@media (max-width: 800px) { & h1 { font-size: 53px; } }
+@media (max-width: 440px) { & h1 { font-size: 46px; } }
+}
+
+@utility ui-hero-copy {
+& { padding: 65px 30px 45px; }
+& > p:not(.eyebrow) { max-width: 350px; color: var(--muted); line-height: 1.8; font-size: 14px; margin-bottom: 28px; }
+@media (max-width: 800px) { & { padding: 35px 5px; } }
+@media (max-width: 800px) { & > p:not(.eyebrow) { max-width: 450px; } }
+}
+
+@utility ui-eyebrow {
+& { font-size: 10px; letter-spacing: 2.2px; font-weight: 600; color: var(--wine); margin: 0 0 22px; }
+}
+
+@utility ui-button {
+& { display: inline-flex; justify-content: center; align-items: center; gap: 35px; border: 1px solid var(--primary); background: var(--primary); color: var(--on-primary); padding: 17px 24px; font-size: 12px; font-weight: 500; transition: background var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
+&:hover { background: var(--primary-strong); border-color: var(--primary-strong); transform: translateY(-2px); }
+&.secondary { background: transparent; color: var(--wine); }
+}
+
+@utility ui-hero-note {
+& { margin-top: 45px; font-size: 10px; color: var(--muted); letter-spacing: 0.03em; }
+@media (max-width: 800px) { & { margin-top: 25px; } }
+}
+
+@utility ui-hero-art {
+& { position: relative; display: grid; place-items: center; background: var(--wine); overflow: hidden; min-height: 465px; }
+@media (max-width: 800px) { & { min-height: 380px; } }
+@media (max-width: 440px) { & { min-height: 330px; } }
+}
+
+@utility ui-hero-word {
+& { position: absolute; top: 22px; font-size: clamp(90px, 14vw, 185px); letter-spacing: -12px; font-weight: 800; color: #ffffff0d; line-height: 1; }
+@media (max-width: 800px) { & { font-size: 150px; } }
+}
+
+@utility ui-hero-bottles {
+& { display: flex; align-items: flex-end; justify-content: center; width: 100%; transform: rotate(-8deg); filter: drop-shadow(8px 16px 9px #321f1959); }
+& .bottle:nth-child(1) { transform: rotate(-12deg); margin-right: -35px; height: 275px; }
+& .bottle:nth-child(3) { transform: rotate(12deg); margin-left: -35px; height: 280px; }
+@media (max-width: 800px) { & .bottle:nth-child(1) { height: 245px; } }
+@media (max-width: 800px) { & .bottle:nth-child(3) { height: 245px; } }
+@media (max-width: 440px) { & .bottle:nth-child(1) { height: 220px; } }
+@media (max-width: 440px) { & .bottle:nth-child(3) { height: 220px; } }
+}
+
+@utility ui-bottle {
+& { width: 96px; height: 205px; }
+&.large { width: 150px; height: 320px; }
+@media (max-width: 800px) { &.large { height: 285px; width: 140px; } }
+@media (max-width: 440px) { &.large { width: 115px; height: 255px; } }
+}
+
+@utility ui-art-caption {
+& { position: absolute; bottom: 25px; color: var(--sand); font-size: 11px; letter-spacing: 1.2px; }
+}

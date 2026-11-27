@@ -1,0 +1,32 @@
+import { test, expect } from '@playwright/test';
+
+test('cart drawer edits quantities, syncs tabs, persists and restores focus', async ({ page, context }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/shop');
+  const trigger = page.getByRole('button', { name: 'Cart 0', exact: true });
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: /Your cart/ });
+  await expect(dialog.getByRole('heading', { name: 'Your cart is empty' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+  await page.getByRole('button', { name: 'Add Carillonade Merlot to cart' }).click();
+  await expect(page).toHaveURL(/\/shop$/);
+  await page.getByRole('button', { name: 'Cart 1', exact: true }).click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText('₦14,500.00', { exact: true })).toHaveCount(2);
+  await expect(dialog.getByRole('button', { name: 'Decrease Carillonade Merlot' })).toBeDisabled();
+  await dialog.getByRole('button', { name: 'Increase Carillonade Merlot' }).click();
+  await expect(dialog.getByText('₦29,000.00', { exact: true })).toHaveCount(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ caret: 'initial', path: 'test-results/cart-mobile.png' });
+  const other = await context.newPage();
+  await other.goto('/shop');
+  await expect(other.getByRole('button', { name: 'Cart 2', exact: true })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Remove Carillonade Merlot' }).click();
+  await expect(dialog.getByRole('heading', { name: 'Your cart is empty' })).toBeVisible();
+  await expect(other.getByRole('button', { name: 'Cart 0', exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Cart 0', exact: true })).toBeVisible();
+  await other.close();
+});

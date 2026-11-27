@@ -1,0 +1,10 @@
+@theme inline {
+  --color-primary: var(--primary); --color-primary-strong: var(--primary-strong); --color-primary-soft: var(--primary-soft); --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary); --color-accent: var(--accent); --color-on-accent: var(--on-accent);
+  --color-surface: var(--surface); --color-surface-raised: var(--surface-raised); --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink); --color-ink-muted: var(--ink-muted); --color-border: var(--border); --color-ring: var(--ring);
+  --color-status-in: var(--status-in); --color-status-in-bg: var(--status-in-bg); --color-status-low: var(--status-low); --color-status-low-bg: var(--status-low-bg); --color-status-out: var(--status-out); --color-status-out-bg: var(--status-out-bg);
+  --font-heading: var(--head); --font-body: var(--sans); --radius-sm: var(--r-sm); --radius-panel: var(--r); --radius-lg: var(--r-lg); --radius-pill: var(--r-pill);
+  --spacing-header: var(--header-h); --ease-out: cubic-bezier(.22,1,.36,1); --ease-pop: cubic-bezier(.34,1.56,.64,1);
+  --animate-skeleton: shop-skeleton 1.5s linear infinite;
+}

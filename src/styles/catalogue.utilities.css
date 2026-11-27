@@ -1,0 +1,7 @@
+@utility ui-occasion {
+& { scroll-margin-top: 110px; padding: 70px 25px; text-align: center; background: var(--sand); }
+& h2 { font-size: 46px; line-height: 1.12; letter-spacing: -1px; }
+& > p:not(.eyebrow) { color: var(--muted); font-size: 12px; margin-bottom: 25px; }
+& a { font-size: 12px; border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
+@media (max-width: 440px) { & h2 { font-size: 38px; } }
+}

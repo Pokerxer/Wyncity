@@ -1,0 +1,77 @@
+import type { Offer } from './types';
+const samples = [
+  [
+    'Carillonade Merlot',
+    'wine',
+    'France',
+    13,
+    14500,
+    'Soft red fruit. Made for an unhurried evening.',
+  ],
+  [
+    'Léon Launois Brut',
+    'champagne',
+    'France',
+    12,
+    62000,
+    'Fine bubbles for your next special occasion.',
+  ],
+  [
+    'The Famous Grouse',
+    'spirit',
+    'Scotland',
+    40,
+    22000,
+    'A classic blended Scotch for the drinks cabinet.',
+  ],
+  [
+    'Ceres Guava',
+    'juice',
+    'South Africa',
+    0,
+    4200,
+    'A bright, refreshing alcohol-free choice.',
+  ],
+  [
+    'The Kurayoshi Pure Malt',
+    'spirit',
+    'Japan',
+    43,
+    98000,
+    'A thoughtful pour for whisky lovers.',
+  ],
+  [
+    'Carillonade Cabernet',
+    'wine',
+    'France',
+    13,
+    16500,
+    'A generous red for the dinner table.',
+  ],
+] as const;
+export const demoOffers: Offer[] = samples.map(
+  ([name, beverageType, origin, abv, sellingPrice, shortDescription], i) => ({
+    id: String(i + 1).padStart(24, '0'),
+    name,
+    beverageType,
+    origin,
+    abv,
+    sellingPrice,
+    shortDescription,
+    alcoholic: abv > 0,
+    baseSellingPrice: null,
+    availableStock: 12,
+    availability: true,
+    requiresVariant: true,
+    images: [],
+    variants: [
+      {
+        id: String(i + 11).padStart(24, '0'),
+        label: beverageType === 'juice' ? '1L' : '75cl',
+        sellingPrice,
+        availableStock: 12,
+        maxOrderQuantity: 12,
+      },
+    ],
+  }),
+);

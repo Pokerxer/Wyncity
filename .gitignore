@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.next-e2e/
+.next-live-e2e/
+.env*
+!.env.example
+*.tsbuildinfo
+playwright-report/
+test-results/
+test-results-*/
+.DS_Store
+
+.migration-baselines/
+.migration-current/
